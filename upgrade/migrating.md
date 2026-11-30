@@ -185,8 +185,8 @@ You will need to update your WordPress configuration file if your database has m
   - you have renamed your database
   - you have changed the database user name
 2. Make a backup copy of your `wp-config.php` file.
-3. Open the `wp-config.php` file in a [text editor](https://wordpress.org/documentation/article/wordpress-glossary/#Text_editor).
-4. Review its contents. In particular, you are looking for the [database host entry](https://developer.wordpress.org/advanced-administration/wordpress/wp-config/#set-database-host).
+3. Open the `wp-config.php` file in a [text editor](https://wordpress.org/documentation/article/wordpress-glossary/#text-editor).
+4. Review its contents. In particular, you are looking for the [database host entry](https://developer.wordpress.org/advanced-administration/before-install/howto-install/#detailed-step-3).
 5. Save the file.
 6. At this point, your WordPress blog should be working.  
 

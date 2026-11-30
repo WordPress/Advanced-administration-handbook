@@ -12,7 +12,7 @@ Let's first look at the third type, multiple WordPress instances with multiple d
 
 ## Multiple WordPress Instances with Multiple Databases {#multiple-wordpress-instances-with-multiple-databases}
 
-You'll need a separate [MySQL database](https://wordpress.org/documentation/article/wordpress-glossary/#mysql) for each instance you plan to install. If you have not yet created these, [basic instructions are found here](https://developer.wordpress.org/advanced-administration/before-install/howto-install/#step-2-create-the-database-and-a-user).
+You'll need a separate [MySQL database](https://wordpress.org/documentation/article/wordpress-glossary/#mysql) for each instance you plan to install. If you have not yet created these, [basic instructions are found here](https://developer.wordpress.org/advanced-administration/before-install/howto-install/#detailed-step-2).
 
 To make sure each WordPress instance connects to the right database you need to add that information to the [wp-config.php](https://developer.wordpress.org/advanced-administration/wordpress/wp-config/) file. The lines to change are the following:
 

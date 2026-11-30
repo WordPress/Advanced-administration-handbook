@@ -102,7 +102,7 @@ If you make a change to a website and the browser does not think it is significa
 
 ## Pretty Permalinks 404 and Images not Working {#pretty-permalinks-404-and-images-not-working}
 
-If you are experiencing 404 errors with pretty [permalinks](https://wordpress.org/documentation/article/using-permalinks/) and a white screen when you upload images, [mod_rewrite](https://wordpress.org/documentation/article/glossary#mod_rewrite) may not be enabled in Apache by default. Mod_rewrite is an extension module of the [Apache web server](https://wordpress.org/documentation/article/glossary#apache) software which allows for "rewriting" of [URLs](https://en.wikipedia.org/wiki/Url) on-the-fly. It's what you need to make pretty permalinks work.
+If you are experiencing 404 errors with pretty [permalinks](https://wordpress.org/documentation/article/using-permalinks/) and a white screen when you upload images, [mod_rewrite](https://wordpress.org/documentation/article/wordpress-glossary/#mod-rewrite) may not be enabled in Apache by default. Mod_rewrite is an extension module of the [Apache web server](https://wordpress.org/documentation/article/glossary#apache) software which allows for "rewriting" of [URLs](https://en.wikipedia.org/wiki/Url) on-the-fly. It's what you need to make pretty permalinks work.
 
 [WordPress Multisite](https://wordpress.org/documentation/article/glossary#multisite) networks usually experience this but it can also occur on shared hosting providers or after a [site migration or server move](https://wordpress.org/documentation/article/moving-wordpress/).
 
@@ -121,11 +121,11 @@ RewriteRule . /index.php [L]
 # END WordPress
 ```
 
-If you are not familiar with editing your `.htaccess` file, contact your hosting provider to ask them to turn on mod_rewrite rules. There is more information on [pretty permalinks in the WordPress Codex](https://wordpress.org/documentation/article/using-permalinks/#using-pretty-permalinks).
+If you are not familiar with editing your `.htaccess` file, contact your hosting provider to ask them to turn on mod_rewrite rules. There is more information on [pretty permalinks in the WordPress Codex](https://wordpress.org/documentation/article/customize-permalinks/#pretty-permalinks).
 
 ## Custom Post Type 404 Errors {#custom-post-type-404-errors}
 
-You may experience problems with 404 errors and [custom post types](https://wordpress.org/documentation/article/post-types/#custom-types). Try the following steps:
+You may experience problems with 404 errors and [custom post types](https://wordpress.org/documentation/article/what-is-post-type/#custom-post-types). Try the following steps:
 
 1. Make sure that none of your Custom Post Types and single pages have the same name. If they do, rename the single page, including the [slug](https://wordpress.org/documentation/article/glossary/#post-slug).
 2. Log in to your WordPress Administration Screens, navigate to **Settings > Permalinks**. Select the default permalinks. Save. Then reselect your preferred permalinks. This will flush the rewrite rules and should solve your problem.
@@ -142,7 +142,7 @@ Some of the most common causes you might uncover include conflicts between plugi
 
 ## Specific Error Messages {#specific-error-messages}
 
-There are a number of different errors that will appear in your error logs. To access your error logs you will need to turn on [debugging](https://wordpress.org/documentation/article/editing-wp-config-php/#wp_debug) and then locate your error log via FTP. The following information will help you to decipher some of the common error messages.
+There are a number of different errors that will appear in your error logs. To access your error logs you will need to turn on [debugging](https://developer.wordpress.org/advanced-administration/wordpress/wp-config/#wp-debug) and then locate your error log via FTP. The following information will help you to decipher some of the common error messages.
 
 ### PHP Errors {#php-errors}
 
@@ -160,9 +160,9 @@ If you are experiencing this problem when you have just installed WordPress you 
 
 An error reading call to undefined function could mean that a WordPress Plugin is trying to find a file or data which isn't present or accessible in the code. Reasons for this include:
 
-* An error when trying to auto-install or auto-upgrade a Plugin. Try [installing or upgrading the Plugin manually](https://wordpress.org/documentation/article/managing-plugins/#manual-plugin-installation).
+* An error when trying to auto-install or auto-upgrade a Plugin. Try [installing or upgrading the Plugin manually](https://wordpress.org/documentation/article/manage-plugins/#manual-plugin-installation-1).
 * An error when trying to auto-install or auto-upgrade a Theme. Try [installing or upgrading the Theme manually](https://wordpress.org/documentation/article/using-themes/#adding-new-themes).
-* You may be using an [incompatible WordPress Plugin](https://wordpress.org/documentation/article/managing-plugins/#plugin-compatibility) or incompatible Theme. This could happen with older versions of WordPress and a new WordPress Plugin, or if you are trying to use a WordPress Multisite Plugin on a single site installation. Upgrade WordPress to resolve this issue.
+* You may be using an [incompatible WordPress Plugin](https://wordpress.org/documentation/article/manage-plugins/#plugin-compatibility-1) or incompatible Theme. This could happen with older versions of WordPress and a new WordPress Plugin, or if you are trying to use a WordPress Multisite Plugin on a single site installation. Upgrade WordPress to resolve this issue.
 * You may be trying to call a function that doesn't exist. Check `functions.php` for misspellings.
 
 Try deactivating the WordPress Plugin or changing the WordPress Theme that caused the error to appear. If you are unable to do this from within the Administration Screens, you may have to do this [manually via FTP](https://wordpress.org/documentation/article/faq-troubleshooting/#how-to-deactivate-all-plugins-when-not-able-to-access-the-administrative-menus).
@@ -171,7 +171,7 @@ Try deactivating the WordPress Plugin or changing the WordPress Theme that cause
 
 An Allowed Memory Size Exhausted error means that your WordPress installation doesn't have enough memory to achieve what you want. You can try out the following steps:
 
-* Increase your [memory limit in wp-config.php](https://wordpress.org/documentation/article/editing-wp-config-php/#increasing-memory-allocated-to-php)
+* Increase your [memory limit in wp-config.php](https://developer.wordpress.org/advanced-administration/wordpress/wp-config/#increasing-memory-allocated-to-php)
 * Increase your memory limit by editing `php.ini`. This is not a file that comes with WordPress so if you are unfamiliar with it you should contact your web host about increasing your memory limit.
 
 ##### Maximum execution time exceeded
@@ -258,7 +258,7 @@ If none of this make sense and you have someone to administrate your system for 
 
 This error occurs when the user assigned to the database does not have adequate permissions to perform the action to create columns and tables in the database. You will need to log in to [CPanel](https://wordpress.org/documentation/article/using-cpanel/) or [Plesk](https://www.plesk.com/) to give your database user adequate permissions.
 
-Alternatively you can [create a new user to assign to your database](https://wordpress.org/documentation/article/using-cpanel/#step-3-add-user-to-database). If you do create a new user you will need to ensure that it is [updated in](https://wordpress.org/documentation/article/using-cpanel/#editing-the-wordpress-config-file) `[wp-config.php](https://wordpress.org/documentation/article/using-cpanel/#editing-the-wordpress-config-file)`.
+Alternatively you can [create a new user to assign to your database](https://developer.wordpress.org/advanced-administration/before-install/creating-database/#using-cpanel). If you do create a new user you will need to ensure that it is updated in [`wp-config.php`](https://developer.wordpress.org/advanced-administration/before-install/howto-install/#detailed-step-3).
 
 #### Error {#error-28}
 

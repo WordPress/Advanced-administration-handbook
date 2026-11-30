@@ -4,7 +4,7 @@ The following is a description of the general site architecture for WordPress 1.
 
 ## Template Driven Pages
 
-Before we get to the [core structure](#Core_Structure) of the WordPress page architecture, you need to understand that WordPress uses [template files](https://codex.wordpress.org/Templates) to generate the final page "look" and content. For example, when viewing the front page of your WordPress site, you are actually viewing several template files:
+Before we get to the [core structure](#core-structure) of the WordPress page architecture, you need to understand that WordPress uses [template files](https://codex.wordpress.org/Templates) to generate the final page "look" and content. For example, when viewing the front page of your WordPress site, you are actually viewing several template files:
 
 * index.php
 * header.php
