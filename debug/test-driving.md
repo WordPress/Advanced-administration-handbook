@@ -55,7 +55,7 @@ header {
 }
 ```
 
-To test this, double click on one of the pages in that folder to view it in your browser. If the the styles and graphics are visible, it worked. If not, check the link to your style sheet.
+To test this, double click on one of the pages in that folder to view it in your browser. If the styles and graphics are visible, it worked. If not, check the link to your style sheet.
 
 Now, you have a sandbox to play in.
 
