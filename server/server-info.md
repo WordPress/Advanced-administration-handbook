@@ -50,7 +50,7 @@ The result will be several pages long and it will contain a ton of information. 
 
 That’s it. Make sure you remember to delete the file once you’re done with it, because leaving it there could help hackers compromise your server.
 
-## Using the command line {#using-the-command-line}
+## Using the Command Line {#using-the-command-line}
 
 If you can connect to your server with SSH, you can also use these commands on most Linux servers:
 
@@ -72,9 +72,9 @@ cat /etc/os-release
 mysql -u username -p -e "SELECT VERSION();"
 ```
 
-Replace `username` with your database username. You can find it in the `DB_USER` line of your `wp-config.php` file. If `DB_HOST` in `wp-config.php` is not `localhost`, also add `-h` with the host name, and `-P` with the port number if `DB_HOST` has one. For example, for `db.example.com:3307`, use `mysql -h db.example.com -P 3307 -u username -p -e "SELECT VERSION();"`. For `localhost` with a port, like `localhost:3307`, use `-h 127.0.0.1` instead, because the `mysql` client ignores the port for `localhost`. If `DB_HOST` ends with a socket path, like `localhost:/var/run/mysqld/mysqld.sock`, use `-S /var/run/mysqld/mysqld.sock` instead of `-h` and `-P`.
+Replace `username` with your database username. You can find it in the `DB_USER` line of your `wp-config.php` file. If `DB_HOST` in `wp-config.php` is a host name other than `localhost`, also add `-h` with the host name, and `-P` with the port number if `DB_HOST` has one. For example, for `db.example.com:3307`, use `mysql -h db.example.com -P 3307 -u username -p -e "SELECT VERSION();"`. If `DB_HOST` is `localhost` with a port, like `localhost:3307`, use the command as shown, because for `localhost` WordPress and the `mysql` client both connect through the local socket and do not use the port. If `DB_HOST` ends with a socket path, like `localhost:/var/run/mysqld/mysqld.sock`, use `-S /var/run/mysqld/mysqld.sock` instead of `-h` and `-P`.
 
-Some of these commands may not work on shared hosting, because the program is not installed or your user cannot run it. In that case, use Site Health or ask your hosting provider.
+Some of these commands may not work on shared hosting, because the program is not installed or your user cannot run it. On Debian, `apachectl` and `nginx` are in `/usr/sbin`, which is not in a regular user's `PATH`, so they can show `command not found` even when they are installed. In that case, use `/usr/sbin/apachectl -v` or `/usr/sbin/nginx -v`. If a command still does not work, use Site Health or ask your hosting provider.
 
 The `php` command on the command line can be a different PHP version from the one your website uses. To see the PHP version of your website, use Site Health or phpinfo().
 
