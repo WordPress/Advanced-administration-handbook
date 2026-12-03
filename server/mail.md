@@ -1,6 +1,6 @@
 # Mail
 
-This page details the philosphy, operations, and the recommended practices for setting up the local mailing environment for WordPress.
+This page details the philosophy, operations, and the recommended practices for setting up the local mailing environment for WordPress.
 
 ## Prerequisites
 
@@ -52,7 +52,7 @@ If you do not want to manually setup a complete MTA in your box, there are some 
 
 * Use a relay MTA in place of a local full-featured MTA: for example, [msmtp-mta](https://wiki.debian.org/msmtp) is a simplified MTA that can be used to relay emails using a remote SMTP server (i.e. a remote MTA). The package provides a `/usr/sbin/sendmail` symlink to `msmtp` and has sendmail compatible interface that other software can use directly.  
 
-* Use SMTP plugins: You can install [SMTP plugins](https://wordpress.org/plugins/search/smtp/) from the WP.org plugin directory. These type of plugins override `wp_mail()` default settings to use PHPMailer or any other mailing library of their choice, which utlize remote third party mailing services to send mail on your behalf of your domain.
+* Use SMTP plugins: You can install [SMTP plugins](https://wordpress.org/plugins/search/smtp/) from the WP.org plugin directory. These types of plugins override `wp_mail()` default settings to use PHPMailer or any other mailing library of their choice, which utilize remote third party mailing services to send mail on your behalf of your domain.
 
 ### Ensuring Deliverability
 
@@ -70,7 +70,7 @@ It may be possible to force the `From:` address configuration in your configured
 
 The WordPress wrapper ignores the `Reply-To:`, so it will be coincidental with the `From:` address, following the example above, `wordpress@example.com` by default. If you want your users to be able to reply to sent emails, make sure that this mailbox exists on your receiving mail server. The default `Reply-To:` is always going to be the same as the `From:` address, unless you explicitly set it to a different address in the mail headers. 
 
-There is only one scenario where the `Reply-To:` address is set automatically: when we are sending an email to a user that commented on a post. In this case, the `Reply-To:` address will be set to the email address that the commenter explicitely specified.
+There is only one scenario where the `Reply-To:` address is set automatically: when we are sending an email to a user that commented on a post. In this case, the `Reply-To:` address will be set to the email address that the commenter explicitly specified.
 
 ### Troubleshooting Spam Deliverability Issues
 
