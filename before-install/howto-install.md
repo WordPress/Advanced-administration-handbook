@@ -185,9 +185,7 @@ In less than 5 minutes from now, you will have your blog ready on your domain. Y
 
 ### Installing WordPress at Weeny Cloud
 
-The installer starts WordPress and MariaDB on a VM. Finish creating the administrator over the private HTTPS URL before making the site public.
-
-[![Deploy on Weeny.Cloud](https://weeny.cloud/deploy-on-weeny-cloud.svg)](https://weeny.cloud/deploy/wordpress)
+- [Install WordPress on Weeny Cloud](https://weeny.cloud/deploy/wordpress) to set up WordPress and MariaDB on a VM. Finish creating the administrator over the private HTTPS URL before making the site public.
 
 ## Common installation problems
 
