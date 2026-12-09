@@ -183,6 +183,10 @@ In less than 5 minutes from now, you will have your blog ready on your domain. Y
 - Running into some issues and need to troubleshoot your WordPress site on Azure? Follow this handy [Troubleshooting guide for WordPress on Azure](https://azure.microsoft.com/en-us/blog/wordpress-troubleshooting-techniques-on-azure-websites/)
 - There is a full listing of resources on how to [learn more about WordPress on Microsoft Azure!](https://azure.microsoft.com/en-us/documentation/articles/develop-wordpress-on-app-service-web-apps/)
 
+### Installing WordPress at Weeny Cloud
+
+- [Install WordPress on Weeny Cloud](https://weeny.cloud/deploy/wordpress) to set up WordPress and MariaDB on a VM. Finish creating the administrator over the private HTTPS URL before making the site public.
+
 ## Common installation problems
 
 The following are some of the most common installation problems. For more information and troubleshooting for problems with your WordPress installation, check out [FAQ Installation](https://wordpress.org/documentation/article/faq-installation/) and [FAQ Troubleshooting](https://wordpress.org/documentation/article/faq-troubleshooting/).
