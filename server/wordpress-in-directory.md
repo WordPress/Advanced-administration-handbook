@@ -126,7 +126,7 @@ RewriteRule ^([_0-9a-zA-Z-]+/)?(.*\.php)$ wordpress/$2 [L]
 RewriteRule . index.php [L]
 ```
 
-`RewriteBase` remains `/` because it follows the network's home URL; the `wordpress/` prefix appears on the rewrite *targets* instead. For a sub-domain network, remove every `([_0-9a-zA-Z-]+/)?` group, drop the `$1` from the `wp-admin` rule, and use `$1` in place of `$2` on the last two `RewriteRule` lines:
+`RewriteBase` remains `/` because it follows the network's home URL; the `wordpress/` prefix appears on the rewrite *targets* instead. For a sub-domain network, remove every `([_0-9a-zA-Z-]+/)?` group, drop the `$1` from the `wp-admin` rule, and use `$1` in place of `$2` on the two `wordpress/` lines:
 
 ```apache
 RewriteRule ^wp-admin$ wp-admin/ [R=301,L]
