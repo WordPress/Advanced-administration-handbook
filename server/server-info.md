@@ -1,6 +1,6 @@
 # Finding Server Info
 
-What version of [PHP](https://wordpress.org/documentation/article/wordpress-glossary/#php) are you using? What server software is your site host using? What version of [MySQL](https://wordpress.org/documentation/article/wordpress-glossary/#mysql) do you have? What operating system does your site host use?
+What version of [PHP](https://wordpress.org/documentation/article/wordpress-glossary/#php) are you using? What server software is your site host using? What version of [MariaDB](https://wordpress.org/documentation/article/wordpress-glossary/#mariadb) or [MySQL](https://wordpress.org/documentation/article/wordpress-glossary/#mysql) do you have? What operating system does your site host use?
 
 These are questions often asked by WordPress users as they prepare to [install WordPress](https://developer.wordpress.org/advanced-administration/before-install/howto-install/). Other times, these questions are asked while troubleshooting a problem with a WordPress installation. But don’t spend a lot of time searching your site, or your host’s site, for the answers. There are easy ways to get that information.
 
@@ -10,7 +10,7 @@ If WordPress is already installed, the easiest way is the Site Health screen. It
 
 1. In the WordPress dashboard, go to **Tools > Site Health** and click the **Info** tab.
 2. Open the **Server** section. It shows the server architecture, the web server software, the PHP version and other PHP settings.
-3. Open the **Database** section. It shows the database extension, and the server version and client version of MySQL or MariaDB.
+3. Open the **Database** section. It shows the database extension, and the server version and client version of MariaDB or MySQL.
 
 To share this information, for example in the support forum, click **Copy site info to clipboard**. The copied text leaves out private details, such as the database username and the database host.
 
@@ -68,7 +68,7 @@ nginx -v
 uname -a
 cat /etc/os-release
 
-# MySQL or MariaDB server version (asks for the database user's password)
+# MariaDB or MySQL server version (asks for the database user's password)
 mysql -u username -p -e "SELECT VERSION();"
 ```
 

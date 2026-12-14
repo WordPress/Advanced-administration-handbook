@@ -35,35 +35,37 @@ phpMyAdmin Users Tab
 
 [![Databaser Server selected showing 'localhost'](https://i1.wp.com/wordpress.org/support/files/2018/11/phpMyAdmin_server_info_4.4.jpg?fit=682%2C107&ssl=1)](https://i1.wp.com/wordpress.org/support/files/2018/11/phpMyAdmin_server_info_4.4.jpg?fit=682%2C107&ssl=1)
 
-## Using the MySQL Client
+## Using the MariaDB or MySQL Client
 
-You can create MySQL users and databases quickly and easily by running mysql from the shell. The syntax is shown below and the dollar sign is the command prompt:
+You can create [MariaDB](https://wordpress.org/documentation/article/wordpress-glossary/#mariadb) or [MySQL](https://wordpress.org/documentation/article/wordpress-glossary/#mysql) users and databases quickly and easily by running the client from the shell. The syntax is shown below and the dollar sign is the command prompt:
 
 ```
-$ mysql -u adminusername -p  
-Enter password:  
-Welcome to the MySQL monitor. Commands end with ; or \\g.  
-Your MySQL connection id is 5340 to server version: 3.23.54  
-  
-Type 'help;' or '\\h' for help. Type '\\c' to clear the buffer.  
-  
-mysql> CREATE DATABASE databasename;  
-Query OK, 1 row affected (0.00 sec)
+$ mariadb -u adminusername -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 4
+Server version: 11.8.10-MariaDB mariadb.org binary distribution
 
-mysql> CREATE USER "wordpressusername"@"hostname" IDENTIFIED BY "password";
-mysql> GRANT ALL PRIVILEGES ON databasename.* TO "wordpressusername"@"hostname";
-Query OK, 0 rows affected (0.00 sec)
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
 
-mysql> FLUSH PRIVILEGES;  
-Query OK, 0 rows affected (0.01 sec)   
-  
-mysql> EXIT  
-Bye  
+MariaDB [(none)]> CREATE DATABASE databasename;
+Query OK, 1 row affected (0.000 sec)
+
+MariaDB [(none)]> CREATE USER "wordpressusername"@"hostname" IDENTIFIED BY "password";
+Query OK, 0 rows affected (0.000 sec)
+
+MariaDB [(none)]> GRANT ALL PRIVILEGES ON databasename.* TO "wordpressusername"@"hostname";
+Query OK, 0 rows affected (0.000 sec)
+
+MariaDB [(none)]> EXIT
+Bye
 ```
+
+On MySQL, run `mysql` instead of `mariadb`. The statements are the same.
 
 The example shows:
 
-* That root is also the _adminusername_. It is a safer practice to choose a so-called “mortal” account as your mysql admin, so that you are not entering the command “mysql” as the root user on your system. (Any time you can avoid doing work as root you decrease your chance of being exploited.) The name you use depends on the name you assigned as the database administrator using mysqladmin.
+* That root is also the _adminusername_. It is a safer practice to choose a so-called “mortal” account as your database admin, so that you are not running the client as the root user on your system. (Any time you can avoid doing work as root you decrease your chance of being exploited.) The name you use depends on the name you assigned as the database administrator using `mariadb-admin` (`mysqladmin` on MySQL).
 * wordpress or blog are good values for _databasename_.
 * wordpress is a good value for _wordpressusername_ but you should realize that, since it is used here, the entire world will know it, too.
 * _hostname_ will usually be localhost. If you don't know what this value should be, check with your system administrator if you are not the admin for your WordPress host. If you are the system admin, consider using a non-root account to administer your database.

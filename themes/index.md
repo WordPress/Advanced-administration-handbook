@@ -13,7 +13,7 @@ Web servers (e.g., Apache, Nginx) handle incoming HTTP requests and serve web pa
 PHP is the server-side scripting language that WordPress is built upon. It processes requests, connects to the database, and generates dynamic content based on theme files and user input.
 
 ### Databases
-WordPress relies on databases, typically MySQL, to store content, settings, and theme data. It retrieves information from the database to dynamically generate web pages.
+WordPress relies on databases, typically [MariaDB](https://wordpress.org/documentation/article/wordpress-glossary/#mariadb) or [MySQL](https://wordpress.org/documentation/article/wordpress-glossary/#mysql), to store content, settings, and theme data. It retrieves information from the database to dynamically generate web pages.
 
 ### File Systems
 File systems are used to store theme files, images, JavaScript, and CSS. Understanding the structure and organization of theme files is essential for theme development.
