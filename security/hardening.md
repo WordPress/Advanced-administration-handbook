@@ -173,11 +173,11 @@ When you tell WordPress to perform an automatic update, all file operations are 
 
 If you run multiple blogs on the same server, it is wise to consider keeping them in separate databases each managed by a different user. This is best accomplished when performing the initial [WordPress installation](https://developer.wordpress.org/advanced-administration/before-install/howto-install/). This is a containment strategy: if an intruder successfully cracks one WordPress installation, this makes it that much harder to alter your other blogs.
 
-If you administer MySQL yourself, ensure that you understand your MySQL configuration and that unneeded features (such as accepting remote TCP connections) are disabled. See [MySQL Security](https://dev.mysql.com/doc/refman/8.0/en/security.html) for more information.
+If you administer [MariaDB](https://wordpress.org/documentation/article/wordpress-glossary/#mariadb) or [MySQL](https://wordpress.org/documentation/article/wordpress-glossary/#mysql) yourself, ensure that you understand your database server configuration and that unneeded features (such as accepting remote TCP connections) are disabled. See [Securing MariaDB](https://mariadb.com/docs/server/security/securing-mariadb) or [MySQL Security](https://dev.mysql.com/doc/refman/8.4/en/security.html) for more information.
 
 #### Restricting Database User Privileges {#restricting-database-user-privileges}
 
-For normal WordPress operations, such as posting blog posts, uploading media files, posting comments, creating new WordPress users and installing WordPress plugins, the MySQL database user only needs data read and data write privileges to the MySQL database; SELECT, INSERT, UPDATE and DELETE.
+For normal WordPress operations, such as posting blog posts, uploading media files, posting comments, creating new WordPress users and installing WordPress plugins, the database user only needs data read and data write privileges to the database; SELECT, INSERT, UPDATE and DELETE.
 
 Therefore any other database structure and administration privileges, such as DROP, ALTER and GRANT can be revoked. By revoking such privileges you are also improving the containment policies.
 
@@ -273,16 +273,16 @@ A way to avoid using such a plugin is to use [custom page templates](https://wor
 
 [Security through obscurity](https://en.wikipedia.org/wiki/Security_through_obscurity) is generally an unsound primary strategy. However, there are areas in WordPress where obscuring information _might_ help with security:
 
-1. **Rename the administrative account:** When creating an administrative account, avoid easily guessed terms such as `admin` or `webmaster` as usernames because they are typically subject to attacks first. On an existing WordPress install you may rename the existing account in the MySQL command-line client with a command like:
+1. **Rename the administrative account:** When creating an administrative account, avoid easily guessed terms such as `admin` or `webmaster` as usernames because they are typically subject to attacks first. On an existing WordPress install you may rename the existing account in the database command-line client with a command like:
 ```
 UPDATE wp_users SET user_login = 'newuser' WHERE user_login = 'admin';
 ```
-or by using a MySQL frontend like [phpMyAdmin](https://developer.wordpress.org/advanced-administration/upgrade/phpmyadmin/).
+or by using a database frontend like [phpMyAdmin](https://developer.wordpress.org/advanced-administration/upgrade/phpmyadmin/).
 2. **Change the table_prefix:** Many published WordPress-specific SQL-injection attacks make the assumption that the table_prefix is `wp_`, the default. Changing this can block at least some SQL injection attacks.
 
 ### Data Backups {#data-backups}
 
-Back up your data regularly, including your MySQL databases. See the main article: [Backing Up Your Database](https://developer.wordpress.org/advanced-administration/security/backup/database/).
+Back up your data regularly, including your databases. See the main article: [Backing Up Your Database](https://developer.wordpress.org/advanced-administration/security/backup/database/).
 
 Data integrity is critical for trusted backups. Encrypting the backup, keeping an independent record of MD5 hashes for each backup file, and/or placing backups on read-only media increases your confidence that your data has not been tampered with.
 
