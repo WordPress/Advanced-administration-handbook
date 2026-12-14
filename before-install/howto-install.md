@@ -1,6 +1,6 @@
 # How to install WordPress
 
-WordPress is well-known for its ease of installation. Under most circumstances, installing WordPress is a very simple process and takes less than five minutes to complete. [Many web hosts](https://wordpress.org/hosting/) now offer [tools (e.g. Fantastico) to automatically install WordPress](https://wordpress.org/documentation/article/use-automated-installation/) for you. For example, WP Toolkit can install WordPress in [Plesk](https://docs.plesk.com/en-US/obsidian/reseller-guide/website-management/wordpress-toolkit.73391/) and in [cPanel](https://docs.cpanel.net/cpanel/domains/wp-toolkit-for-cpanel/). However, if you wish to install WordPress yourself, the following guide will help.
+WordPress is well-known for its ease of installation. Under most circumstances, installing WordPress is a very simple process and takes less than five minutes to complete. [Many web hosts](https://wordpress.org/hosting/) now offer [tools to automatically install WordPress](https://wordpress.org/documentation/article/use-automated-installation/) for you. For example, WP Toolkit can install WordPress in [Plesk](https://docs.plesk.com/en-US/obsidian/reseller-guide/website-management/wordpress-toolkit.73391/) and in [cPanel](https://docs.cpanel.net/cpanel/domains/wp-toolkit-for-cpanel/). However, if you wish to install WordPress yourself, the following guide will help.
 
 ## Things to Know Before Installing WordPress
 
