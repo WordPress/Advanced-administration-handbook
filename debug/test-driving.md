@@ -159,9 +159,9 @@ In order for WordPress to work, it must have access to an Apache server, MySQL/M
 12. From the folder, open `wp-config-sample.php` in a text editor.
 13. The connection details you need are as follows:
 ```
-// ** MySQL settings ** //
+// ** Database settings ** //
 define('DB_NAME', 'wordpress'); // The name of the database
-define('DB_USER', 'root'); // Your MySQL username
+define('DB_USER', 'root'); // Your database username
 define('DB_PASSWORD', ''); // ...and password
 define('DB_HOST', 'localhost'); // 99% chance you won't need to change this
 ```
@@ -228,9 +228,9 @@ Copy the backup files again to somewhere safe on your machine so you work on a c
 5. Create a folder inside `C:\xampp\htdocs`. This will be for WordPress.
 6. Copy all your downloaded WordPress files (not the sql backup) into that directory.
 7. With a text editor, open the file `wp-config.php` on your WordPress install.
-8. Change the details for your new MySQL connection:
+8. Change the details for your new database connection:
 ```
-// ** MySQL settings ** //
+// ** Database settings ** //
 define('DB_NAME', 'wordpress'); // The name of the new database you made
 define('DB_USER', 'root'); // keep this as is
 define('DB_PASSWORD', ''); // keep this empty
