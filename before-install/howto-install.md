@@ -208,12 +208,7 @@ If the `<?php ?>` tags are being sent to the browser, it means your [PHP](https:
 
 **I keep getting an `Error connecting to database` message but I'm sure my configuration is correct.**
 
-Try resetting your MySQL password manually. If you have access to MySQL via shell, try issuing:
-```
-SET PASSWORD FOR 'wordpressusername'@'hostname' = OLD_PASSWORD('password');
-```
-
-If you do not have shell access, you should be able to simply enter the above into an SQL query in phpMyAdmin. Failing that, you may need to use your host's control panel to reset the password for your database user.
+Try resetting the password for your database user, for example in your host's control panel, and update `DB_PASSWORD` in `wp-config.php` to match.
 
 **I keep getting an `Your PHP installation appears to be missing the MySQL extension which is required by WordPress` message but I'm sure my configuration is correct.**
 
