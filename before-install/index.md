@@ -6,8 +6,8 @@ If these terms are new to you: your **host** (or **hosting provider**) is the co
 
 ## Requirements on the server side
 
-* PHP 7.4 or greater
-* MySQL 5.7 or MariaDB 10.3 or greater
+* PHP 8.3 or greater
+* MariaDB 10.11 or greater, or MySQL 8.4 or greater
 * HTTPS support
 
 For a list of detail requirements on your web host, refer the [official requirement page](https://wordpress.org/about/requirements/) and the [Server Environment page](https://make.wordpress.org/hosting/handbook/server-environment/).

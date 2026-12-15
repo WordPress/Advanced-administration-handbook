@@ -12,7 +12,7 @@ If you need multiple WordPress instances, refer [Installing Multiple WordPress I
 Here's the quick version of the instructions for those who are already comfortable with performing such installations. More [detailed instructions](#detailed-instructions) follow.
 
 1. Download and unzip the WordPress package if you haven't already.
-2. Create a database for WordPress on your web server, as well as a [MySQL](https://wordpress.org/documentation/article/glossary/#mysql) (or MariaDB) user who has all privileges for accessing and modifying it.
+2. Create a database for WordPress on your web server, as well as a [MariaDB](https://wordpress.org/documentation/article/wordpress-glossary/#mariadb) or [MySQL](https://wordpress.org/documentation/article/wordpress-glossary/#mysql) user who has all privileges for accessing and modifying it.
 3. (Optional) Find and rename `wp-config-sample.php` to `wp-config.php`, then edit the file [(see Editing wp-config.php)](https://developer.wordpress.org/advanced-administration/wordpress/wp-config/) and add your database information.
 **Note:** If you are not comfortable with renaming files, step 3 is optional and you can skip it as the install program will create the `wp-config.php` file for you.
 4. Upload the WordPress files to the desired location on your web server:
@@ -43,7 +43,7 @@ Download and unzip the WordPress package from [wordpress.org/download/](https://
 
 If you are using a [hosting provider](https://wordpress.org/documentation/article/glossary/#hosting-provider), you may already have a WordPress database set up for you, or there may be an automated setup solution to do so. Check your hosting provider's support pages or your control panel for clues about whether or not you'll need to create one manually.
 
-If you determine that you'll need to create one manually, follow the instructions in [Creating Database for WordPress](https://developer.wordpress.org/advanced-administration/before-install/creating-database/), which covers [phpMyAdmin](https://developer.wordpress.org/advanced-administration/before-install/creating-database/#using-phpmyadmin), the MySQL client, Plesk, cPanel, and DirectAdmin.
+If you determine that you'll need to create one manually, follow the instructions in [Creating Database for WordPress](https://developer.wordpress.org/advanced-administration/before-install/creating-database/), which covers [phpMyAdmin](https://developer.wordpress.org/advanced-administration/before-install/creating-database/#using-phpmyadmin), the MariaDB or MySQL client, Plesk, cPanel, and DirectAdmin.
 
 If you have only one database and it is already in use, you can install WordPress in it – just make sure to have a distinctive prefix for your tables to avoid over-writing any existing database tables.
 
@@ -57,7 +57,7 @@ Return to where you extracted the WordPress package in Step 1, rename the file w
 [Enter your database information](https://developer.wordpress.org/advanced-administration/wordpress/wp-config/#configure-database-settings) under the section labeled
 
 ```
- // ** MySQL settings - You can get this info from your web host ** //
+ // ** Database settings - You can get this info from your web host ** //
 ```
 
 **DB_NAME**
@@ -153,12 +153,7 @@ If the `<?php ?>` tags are being sent to the browser, it means your [PHP](https:
 
 **I keep getting an `Error connecting to database` message but I'm sure my configuration is correct.**
 
-Try resetting your MySQL password manually. If you have access to MySQL via shell, try issuing:
-```sql
-ALTER USER 'wordpressusername'@'hostname' IDENTIFIED BY 'password';
-```
-
-If you do not have shell access, you should be able to simply enter the above into an SQL query in phpMyAdmin. Failing that, you may need to use your host's control panel to reset the password for your database user.
+Try resetting the password for your database user, for example in your host's control panel, and update `DB_PASSWORD` in `wp-config.php` to match.
 
 **I keep getting an `Your PHP installation appears to be missing the MySQL extension which is required by WordPress` message but I'm sure my configuration is correct.**
 

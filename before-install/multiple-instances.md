@@ -12,18 +12,18 @@ Let's first look at the third type, multiple WordPress instances with multiple d
 
 ## Multiple WordPress Instances with Multiple Databases {#multiple-wordpress-instances-with-multiple-databases}
 
-You'll need a separate [MySQL database](https://wordpress.org/documentation/article/wordpress-glossary/#mysql) for each instance you plan to install. If you have not yet created these, [basic instructions are found here](https://developer.wordpress.org/advanced-administration/before-install/howto-install/#step-2-create-the-database-and-a-user).
+You'll need a separate [MariaDB](https://wordpress.org/documentation/article/wordpress-glossary/#mariadb) or [MySQL](https://wordpress.org/documentation/article/wordpress-glossary/#mysql) database for each instance you plan to install. If you have not yet created these, [basic instructions are found here](https://developer.wordpress.org/advanced-administration/before-install/howto-install/#step-2-create-the-database-and-a-user).
 
 To make sure each WordPress instance connects to the right database you need to add that information to the [wp-config.php](https://developer.wordpress.org/advanced-administration/wordpress/wp-config/) file. The lines to change are the following:
 
 ```
 define('DB_NAME', 'wordpress');    // The name of the database
-define('DB_USER', 'username');     // Your MySQL username
+define('DB_USER', 'username');     // Your database username
 define('DB_PASSWORD', 'password'); // The user's password
 define('DB_HOST', 'localhost' );  // The host of the database
 ```
 
-`DB_NAME` is the name of the individual database created for that blog hosted on the `DB_HOST` MySQL server. If you are using different user logins for each database, edit `DB_USER` and `DB_PASSWORD` to reflect this as well.
+`DB_NAME` is the name of the individual database created for that blog hosted on the `DB_HOST` database server. If you are using different user logins for each database, edit `DB_USER` and `DB_PASSWORD` to reflect this as well.
 
 Upload each [wp-config.php](https://developer.wordpress.org/advanced-administration/wordpress/wp-config/) file to its specific root/installation directory, and run the installation. See [Installing WordPress](https://developer.wordpress.org/advanced-administration/before-install/howto-install/) for more information.
 
@@ -45,7 +45,7 @@ As with the multiple-database solution described above, the [wp-config.php](http
 $table_prefix = 'wp_'; // example: 'wp_' or 'b2' or 'mylogin_' 
 ```
 
-By default, WordPress assigns the table prefix `wp_` to its [MySQL database](https://wordpress.org/documentation/article/wordpress-glossary/#mysql) tables, but this prefix can be anything you choose. This allows you to create unique identifiers for each blog in your database. For example, let's say you have three blogs to set up, with the names _Main_, _Projects_, and _Test_. You should substitute the prefix `wp_` in each blog's  
+By default, WordPress assigns the table prefix `wp_` to its database tables, but this prefix can be anything you choose. This allows you to create unique identifiers for each blog in your database. For example, let's say you have three blogs to set up, with the names _Main_, _Projects_, and _Test_. You should substitute the prefix `wp_` in each blog's  
 [wp-config.php](https://developer.wordpress.org/advanced-administration/wordpress/wp-config/):
 
 **Main blog:**
@@ -67,7 +67,7 @@ As noted, you may use a prefix of your own making. Those provided here are for e
 
 Upload each [wp-config.php](https://developer.wordpress.org/advanced-administration/wordpress/wp-config/) file to its specific root/installation directory, and run the installation. See [Installing WordPress](https://developer.wordpress.org/advanced-administration/before-install/howto-install/) for more information.
 
-For enhanced security you can also add multiple users to the same database and give each WordPress Instance their own MySQL user.
+For enhanced security you can also add multiple users to the same database and give each WordPress Instance their own database user.
 
 ## Multiple Databases, Same Users {#multiple-databases-same-users}
 
