@@ -26,28 +26,28 @@ _Hosting providers: If your tools are missing here, feel free to create a pull r
 
 #### Overview of the Upgrade Process {#overview-of-the-upgrade-process}
 
-1. [Backup your database](https://developer.wordpress.org/advanced-administration/upgrade/upgrading/#step-1-back-up-your-database).
-2. [Backup ALL your WordPress files](https://developer.wordpress.org/advanced-administration/upgrade/upgrading/#step-2-back-up-all-your-wordpress-files) in your WordPress directory. Don't forget your [`.htaccess`](https://wordpress.org/documentation/article/wordpress-glossary/#.htaccess) file.
-3. [Verify the backups](https://developer.wordpress.org/advanced-administration/upgrade/upgrading/#step-3-verify-the-backups) you created are there and usable. This is essential.
-4. [Deactivate ALL your Plugins](https://developer.wordpress.org/advanced-administration/upgrade/upgrading/#step-4-deactivate-all-your-plugins).
-5. [Ensure first four steps are completed](https://developer.wordpress.org/advanced-administration/upgrade/upgrading/#step-5-ensure-first-four-steps-are-completed). Do not attempt the upgrade unless you have completed the first four steps.
-6. [Download and extract the WordPress package](https://developer.wordpress.org/advanced-administration/upgrade/upgrading/#step-6-download-and-extract-the-wordpress-package) from [https://wordpress.org/download/](https://wordpress.org/download/).
-7. [Delete the old WordPress files](https://developer.wordpress.org/advanced-administration/upgrade/upgrading/#step-7-delete-the-old-wordpress-files) on your site, but **DO NOT DELETE**  
+1. [Backup your database](https://developer.wordpress.org/advanced-administration/security/backup/database/).
+2. [Backup ALL your WordPress files](https://developer.wordpress.org/advanced-administration/security/backup/files/) in your WordPress directory. Don't forget your [`.htaccess`](https://wordpress.org/documentation/article/wordpress-glossary/#.htaccess) file.
+3. Verify the backups you created are there and usable. This is essential.
+4. Deactivate ALL your Plugins.
+5. Ensure first four steps are completed. Do not attempt the upgrade unless you have completed the first four steps.
+6. Download and extract the WordPress package from [https://wordpress.org/download/](https://wordpress.org/download/).
+7. Delete the old WordPress files on your site, but **DO NOT DELETE**  
 		– `wp-config.php` file;
 		– `wp-content` folder; Special Exception: the `wp-content/cache` and the `wp-content/plugins/widgets` folders should be deleted.
 		– `.htaccess` file–if you have added custom rules to your `.htaccess`, do not delete it;
 		– `robots.txt` file–if your blog lives in the root of your site (ie. the blog is the site) and you have created such a file, do not delete it.
 
-8. [Upload the new files](https://developer.wordpress.org/advanced-administration/upgrade/upgrading/#step-8-upload-the-new-files) from your computer's hard drive to the appropriate WordPress folder on your site.
-9. [Run the WordPress upgrade program](https://developer.wordpress.org/advanced-administration/upgrade/upgrading/#step-9-run-the-wordpress-upgrade-program) and follow the instructions on the screen.
-10. [Update Permalinks and .htaccess](https://developer.wordpress.org/advanced-administration/upgrade/upgrading/#step-10-update-permalinks-and-htaccess).
-11. [Install updated Plugins and Themes](https://developer.wordpress.org/advanced-administration/upgrade/upgrading/#step-11-install-updated-plugins-and-themes).
-12. [Reactivate Plugins](https://developer.wordpress.org/advanced-administration/upgrade/upgrading/#step-12-reactivate-plugins)
-13. [Review what has changed in WordPress](https://developer.wordpress.org/advanced-administration/upgrade/upgrading/#step-14-review-what-has-changed-in-wordpress).
+8. [Upload the new files](https://developer.wordpress.org/advanced-administration/upgrade/ftp/) from your computer's hard drive to the appropriate WordPress folder on your site.
+9. Run the WordPress upgrade program and follow the instructions on the screen.
+10. Update Permalinks and .htaccess.
+11. Install updated Plugins and Themes.
+12. Reactivate Plugins.
+13. Review what has changed in WordPress.
 
-That's the overview of the upgrade process. Please continue reading the Detailed Upgrade Instructions.
+That's the overview of the upgrade process. For full step-by-step instructions, see [the upgrade instructions](https://wordpress.org/documentation/article/updating-wordpress/).
 
-Remember, if you do encounter problems, re-read the Instructions below to insure you've followed the proper procedures and consult [Troubleshooting: Common Installation Problems](https://developer.wordpress.org/advanced-administration/before-install/howto-install/#common-installation-problems).
+If you encounter problems, review the steps above to ensure you followed the proper procedures, and consult [Troubleshooting](#troubleshooting) below or [Troubleshooting: Common Installation Problems](https://developer.wordpress.org/advanced-administration/before-install/howto-install/#common-installation-problems).
 
 #### Upgrading Across Multiple Versions {#upgrading-across-multiple-versions}
 
