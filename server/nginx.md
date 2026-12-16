@@ -71,7 +71,7 @@ http {
 ### Per Site configuration
 
 ```
-# Redirect everything to the main site. We use a separate server statement and NOT an if statement - see https://www.nginx.com/resources/wiki/start/topics/depth/ifisevil/
+# Redirect everything to the main site. We use a separate server statement and NOT an if statement - see https://nginx.org/en/docs/http/converting_rewrite_rules.html
 
 server {
     server_name  _;
@@ -88,10 +88,7 @@ server {
 
     # Additional rules go here.
 
-    # Only include one of the files below.
     include global/wordpress.conf;
-    # include global/wordpress-ms-subdir.conf;
-    # include global/wordpress-ms-subdomain.conf;
 }
 ```
 
@@ -102,12 +99,15 @@ Splitting sections of the configuration into multiple files allows the same logi
 ```
 # Global restrictions configuration file.
 # Designed to be included in any server {} block.
+# WordPress answers both of these itself when the file does not exist.
 location = /favicon.ico {
+    try_files $uri /index.php?$args;
     log_not_found off;
     access_log off;
 }
 
 location = /robots.txt {
+    try_files $uri /index.php?$args;
     allow all;
     log_not_found off;
     access_log off;
@@ -133,53 +133,29 @@ For single site installations, here is the `global/wordpress.conf` file:
 
 ```
 # WordPress single site rules.
-# Designed to be included in any server {} block.
-# Upstream to abstract backend connection(s) for php
-upstream php {
-    server unix:/tmp/php-cgi.socket;
-    server 127.0.0.1:9000;
+# Designed to be included in any server {} block, after global/restrictions.conf.
+
+location / {
+    # This is cool because no php is touched for static content.
+    # include the "?$args" part so non-default permalinks doesn't break when using query string
+    try_files $uri $uri/ /index.php?$args;
 }
 
-server {
-    ## Your website name goes here.
-    server_name domain.tld;
-    ## Your only path reference.
-    root /var/www/wordpress;
-    ## This should be in your http block and if it is, it's not needed here.
-    index index.php;
+location ~ \.php$ {
+    #NOTE: You should have "cgi.fix_pathinfo = 0;" in php.ini
+    include fastcgi_params;
+    fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    fastcgi_intercept_errors on;
+    fastcgi_pass php;
+}
 
-    location = /favicon.ico {
-        log_not_found off;
-        access_log off;
-    }
-
-    location = /robots.txt {
-        allow all;
-        log_not_found off;
-        access_log off;
-    }
-
-    location / {
-        # This is cool because no php is touched for static content.
-        # include the "?$args" part so non-default permalinks doesn't break when using query string
-        try_files $uri $uri/ /index.php?$args;
-    }
-
-    location ~ \.php$ {
-        #NOTE: You should have "cgi.fix_pathinfo = 0;" in php.ini
-        include fastcgi.conf;
-        fastcgi_intercept_errors on;
-        fastcgi_pass php;
-    }
-
-    location ~* \.(js|css|png|jpg|jpeg|gif|ico)$ {
-        expires max;
-        log_not_found off;
-    }
+location ~* \.(js|css|png|jpg|jpeg|gif|ico)$ {
+    expires max;
+    log_not_found off;
 }
 ```
 
-This is more up-to-date example for Nginx: https://www.nginx.com/resources/wiki/start/topics/recipes/wordpress/
+The Nginx wiki's WordPress example, now archived on GitHub: https://github.com/nginxinc/nginx-wiki/blob/master/source/start/topics/recipes/wordpress.rst
 
 ### WordPress Multisite
 
@@ -348,7 +324,7 @@ server {
 }
 ```
 
-Ref: https://www.nginx.com/resources/wiki/start/topics/recipes/wordpress/
+Ref: https://github.com/nginxinc/nginx-wiki/blob/master/source/start/topics/recipes/wordpress.rst
 
 ### HTTPS in Nginx
 
@@ -585,7 +561,8 @@ location ~ [^/]\.php(/|$) {
     }
     # This is a robust solution for path info security issue and works with "cgi.fix_pathinfo = 1" in /etc/php.ini (default)
 
-    include fastcgi.conf;
+    include fastcgi_params;
+    fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
     fastcgi_index index.php;
     # fastcgi_intercept_errors on;
     fastcgi_pass php;
@@ -673,11 +650,11 @@ A typo in [Global restrictions file](https://developer.wordpress.org/advanced-ad
 
 ### External Links
 
-- [Nginx WordPress wiki page](https://www.nginx.com/resources/wiki/start/topics/recipes/wordpress/)
+- [Nginx WordPress wiki page](https://github.com/nginxinc/nginx-wiki/blob/master/source/start/topics/recipes/wordpress.rst)
 - [LEMP guides on Linode’s Library](https://www.linode.com/docs/guides/web-servers/lemp/)
 - [Various guides about Nginx on Linode’s Library](https://www.linode.com/docs/guides/web-servers/nginx/)
 - [Lightning fast WordPress with Php-fpm and Nginx](https://www.sitepoint.com/lightning-fast-wordpress-with-php-fpm-and-nginx/)
-- [Virtual Hosts Examples](https://wiki.nginx.org/VirtualHostExample)
+- [Virtual Hosts Examples](https://github.com/nginxinc/nginx-wiki/blob/master/source/start/topics/examples/server_blocks.rst)
 - [List of 20+ WordPress-Nginx Tutorials for common situations](https://rtcamp.com/wordpress-nginx/tutorials/)
 - [An introduction to Nginx configuration](https://blog.martinfjordvald.com/nginx-primer/)
 - [A comprehensive blog series on hosting WordPress yourself using Nginx](https://deliciousbrains.com/hosting-wordpress-setup-secure-virtual-server/)
