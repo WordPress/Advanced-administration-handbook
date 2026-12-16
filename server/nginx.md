@@ -561,7 +561,8 @@ location ~ [^/]\.php(/|$) {
     }
     # This is a robust solution for path info security issue and works with "cgi.fix_pathinfo = 1" in /etc/php.ini (default)
 
-    include fastcgi.conf;
+    include fastcgi_params;
+    fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
     fastcgi_index index.php;
     # fastcgi_intercept_errors on;
     fastcgi_pass php;
