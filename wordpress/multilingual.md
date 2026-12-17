@@ -1,117 +1,115 @@
 # Multilingual WordPress
 
-WordPress currently does not support a bilingual or multilingual blog out-of-the-box. However, plugins developed by the WordPress community make it easy to create a multilingual blog. The fourth and final phase of the WordPress Gutenberg project will add core implementation for multilingual sites as listed in the [WordPress roadmap](https://wordpress.org/about/roadmap/).
+WordPress does not natively support bilingual or multilingual sites out of the box. However, plugins developed by the WordPress community make it easy to build and manage a multilingual site. The fourth phase of the WordPress Gutenberg project plans to add core implementation for multilingual sites, as listed in the [WordPress roadmap](https://wordpress.org/about/roadmap/).
 
-Creating a multilingual blog is basically installing WordPress in more than one language and letting the Plugin switch between them. This includes installing .mo languages files which most Plugins will require you to do manually. For more details, see [Installing WordPress in Your Language](https://developer.wordpress.org/advanced-administration/before-install/in-your-language/).
+Creating a multilingual site involves supporting multiple languages across your content, theme, and plugins, and letting a multilingual plugin switch between them. WordPress automatically downloads language packs from WordPress.org for installed locales (`.mo` files and, since WordPress 6.5, `.l10n.php` PHP translation files), while custom or third-party translations may still need manual installation. For more details, see [Installing WordPress in Your Language](https://developer.wordpress.org/advanced-administration/before-install/in-your-language/).
 
 ## Different types of multilingual plugins {#different-types-of-multilingual-plugins}
 
-There are a few basic types of multilingual Plugins:
+There are five common approaches used by multilingual plugins:
 
-1. Manage multilingual posts in one post per language. Translations are then linked together, indicating that one post is the translation of another.
-2. Store all languages alternatives for each post in the same post.
-3. Manage translations on the generated page instead of using a post context.
-4. Link together separate WordPress sites in a network (multisite) installations for each language by pinging back and forth.
+1. Manage multilingual posts with one post per language, linking translations together so each post knows its translated counterparts.
+2. Store all language alternatives for each post within the same post.
+3. Translate the rendered page output rather than separating posts by language.
+4. Direct visitors or page content to external translation services.
+5. Connect separate WordPress sites inside a Multisite network, using one site per language.
 
 ### One language per post {#one-language-per-post}
 
-Multilingual plugins that assign a single language per post will let the user select the post’s language and add translations as new posts (same for pages, tag and categories).
+Multilingual plugins that assign a single language per post let you choose each post's language and create translations as separate posts (as well as pages, tags, and categories).
 
-Then, different versions of the same content are linked together to form translation groups. This grouping allows users to switch the display language.
+Different language versions of the same item are linked together into translation groups, allowing visitors to switch between languages.
 
 Pros:
 
-1. The database contents for posts remain unmodified (easy install and uninstall).
-2. Everything gets translated by default. If a post includes custom fields, they’re attached to that post, so they are already associated with the language.
-3. Some plugins use – for theme’s displayed terms – the language files (.mo) delivered with localizable themes. In WordPress, localization is based in [GNU gettext](https://make.wordpress.org/polyglots/handbook/#Localization_Technology) technology. So when a single post is in french, plugin switch all the terms of the theme in the same language (here french). The files can be completed with the specific terms of the site (categories titles, widget, links…). No need to re-translate all, just add specific terms and translations in target languages.
-4. Other plugins that analyze contents (like related posts) keep working correctly.
+1. Post database schemas remain standard, making installation and removal straightforward.
+2. Content and associated metadata stay cleanly separated per language. Because custom fields are attached to each individual post, they are automatically associated with that post's language.
+3. For a theme's displayed strings, plugins can rely on the translation files (`.mo` or `.l10n.php`) included with localizable themes. In WordPress, localization is based on [GNU gettext](https://make.wordpress.org/polyglots/handbook/plugin-theme-authors-guide/gettext/). When a post is viewed in French, for example, the plugin switches the theme's interface strings to French; site-specific strings (such as category titles, widgets, and links) can be translated alongside those files without re-translating the entire theme.
+4. Other plugins that analyze content (such as related-posts plugins) continue working within each language context.
 
 Cons:
 
-1. More complex architecture. The plugin needs to hook to many WordPress functions and filter them so that only contents that matches the language is returned.
-2. Additional tables are required by some plugins – normally, to hold the translation grouping. Newer plugins likely use a custom taxonomy or post meta fields instead.
-3. May cause excessive database grow and slow performance as a result. A WooCommerce-based site having a 100,000 products will have 500,000 records after translating to 5 languages. All product metas (could be tens of those per product, and also transients will be duplicated, too, so the database might become huge).
+1. More complex architecture. The plugin needs to hook into many WordPress queries and filters so that only content matching the active language is returned.
+2. Some plugins create additional database tables to store translation groupings, whereas others use custom taxonomies or post meta fields.
+3. Can increase database growth and affect query performance at scale. For example, an e-commerce store with 100,000 products would have 500,000 product records after translating into five languages, and associated product metadata (potentially dozens of rows per item) is duplicated as well.
 
 ### All languages in a single post {#all-languages-in-a-single-post}
 
-Multilingual plugins that hold all the language contents in the same post use language meta tags to distinguish between contents in different languages. When the post is displayed, it’s first processed and only the active language content remains.
+Multilingual plugins that store all language versions in the same post use inline language tags or markers (or separate content blocks) to distinguish text for each language. When a post is displayed, it is filtered so that only the active language remains.
 
 Pros:
 
-1. Side by side editing is easily implemented.
-2. Less things to break. There are no additional tables and much fewer things to modify in WordPress.
-3. The search will find the same post, regardless on which language you used for the keyword.
-4. Number of records in the database stays the same.
+1. Side-by-side editing is easy to implement.
+2. Fewer moving parts to break: no extra database tables are required and fewer WordPress internals need modification.
+3. Search finds the same post regardless of which language the keyword is in.
+4. The number of post rows in the database stays unchanged.
 
 Cons:
 
-1. Uninstall can be complicated, as the database needs to be cleaned from multilingual contents.
-2. Post permalinks may not be translatable.
+1. Uninstalling can be complicated because inline language markers must be cleaned from existing posts in the database.
+2. Post permalinks may not be independently translatable per language.
 
 ### Manage translations on the generated page {#manage-translations-on-the-generated-page}
 
-Multilingual plugins that use the content pages generated by WordPress and perform translation on those pages. When any page is displayed on WordPress the plugin (either offline or online) attempts to create a translated version of the page using machine translation. Later on that translation can be manually changed or modified.
+These plugins intercept the content generated by WordPress and translate the rendered page output. When a page is viewed or indexed, the plugin (either locally or through an external service) generates a translated version using machine translation, which can typically be edited manually afterward.
 
 Pros:
 
-1. Installation is simple and translation for any content on the page is provided.
-2. Editing the translation can be done with ease.
+1. Setup is simple, and translation covers almost any visible text on the page.
+2. Generated translations can often be refined manually.
 
 Cons:
 
-1. Automatic translation is not good enough and pages on the site might be badly translated.
-2. There’s a strong coupling between content and translation, and changes in the original content might break the translation.
+1. Machine translation quality may be lower than human translation and can produce awkward or inaccurate phrasing.
+2. There is tight coupling between the source content and its translations, so editing the original content can break or invalidate existing translations.
 
 ### Plugins that direct you to external translation services {#plugins-that-direct-you-to-external-translation-services}
 
-Those Multilingual plugins are normally used to create a widget that creates a shortcut for using online translation services (such as Google Translate). The content is auto translated on demand by the third party engine.
+These multilingual plugins typically add a language switcher widget that forwards visitors or page content to an online translation service (such as Google Translate) to translate pages on demand.
 
 Pros:
 
-1. Installation is simple and translation for any content on the page is provided.
-2. It is quite clear that the translation process is automated, so the users expectations are lowered.
+1. Setup is simple and covers any visible content on the page.
+2. Because translation runs through a visible third-party service, visitors know the page is machine-translated.
 
 Cons:
 
-1. Automatic translation is not good enough and pages on the site might be badly translated.
-2. Without the ability to change the translation those plugins limit the ability of the content publisher to provide quality translated content.
+1. Machine translation quality may be lower than human translation and can produce inaccurate phrasing.
+2. Without the ability to edit the output or store localized URLs on your site, site owners have limited control over translation quality and multilingual SEO.
 
 ### Each language in its own WordPress installation {#each-language-in-its-own-wordpress-installation}
 
-A separate site is created for each language you want to translate into (e.g. in a [WordPress Multisite](https://developer.wordpress.org/advanced-administration/multisite/create-network/) installation). All the sites need to run the same theme and plugin. When a translation is saved source posts get pinged by translation posts and the system keeps a separate table with the translation relationships.
+A separate site is created for each language you want to support, typically within a [WordPress Multisite](https://developer.wordpress.org/advanced-administration/multisite/create-network/) network. Each site runs a compatible theme and plugin setup, and the multilingual plugin maintains cross-site relationship mappings (such as shared network tables) linking corresponding posts across sites.
 
 Pros:
 
-1. Each language site is a regular WordPress install with regular posts (postmeta and external db is used for translation data)
-2. If you turn off the plugin the content continues to work fine, albeit without knowledge of its sources/translations.
+1. Each language site is a standard WordPress site with its own posts, metadata, and permalinks.
+2. If you deactivate the multilingual plugin, each site's content continues working independently, though cross-site translation links are no longer active.
 
 Cons:
 
-1. Separate sites create more management needs which might be undesirable.
+1. Managing multiple sites adds administrative overhead, such as maintaining themes, plugins, and network settings across sites.
 
 ## Language negotiation {#language-negotiation}
 
-Language negotiation means how to determine the language in which users see the site.
+Language negotiation determines which language to display to visitors.
 
-Regardless of the solution for storing multilingual contents, multilingual plugins also need to be able to choose which language to display in.
+Regardless of how multilingual content is stored, a multilingual plugin needs a strategy to select and indicate the active language. Most setups encode the language in the URL using one of three approaches:
 
-Normally, the URL indicates the display language. Different URL strategies for encoding language information are:
-
-* Add the language name as a parameter: example.com/?lang=en or example.com/?lang=es
-* Add virtual ‘directories’ as language names: example.com/en/ or example.com/es/
-* Use different domains for different languages: www.example.com or es.example.com
+* Add the language code as a query parameter: `example.com/?lang=en` or `example.com/?lang=es`
+* Add virtual subdirectories for each language: `example.com/en/` or `example.com/es/`
+* Use different subdomains or domains for different languages: `en.example.com` and `es.example.com`, or `example.com` and `example.org`
 
 ## How to choose the right multilingual solution {#how-to-choose-the-right-multilingual-solution}
 
-Choosing the most suitable multilingual Plugin for your needs will take some time. See the [WordPress Plugin Directory](https://wordpress.org/plugins/search/multilingual) for a list of multilingual Plugins.
+Choosing the most suitable multilingual plugin for your needs takes careful evaluation. Browse the [WordPress Plugin Directory](https://wordpress.org/plugins/search/multilingual/) for available multilingual plugins.
 
-There is not only one way but a way adapted to the content strategy, the data-model, the number of posts and pages, and the behavior/experience expected by visitors. And for WordPress Network (multisite), a good knowledge of server administration is required.
+There is no single approach that fits every site. Choose a model suited to your content strategy, data model, number of posts and pages, and desired visitor experience. If you plan to use WordPress Multisite, be prepared for the additional network and server administration involved.
 
-In any case, installing a multilingual plugin is a big change for any site. It would be a good idea to first create a test site and verify that everything works correctly between all the required plugins and the theme and only then install.
-
-Since many multilingual plugins change the database significantly, doing a [database backup](https://developer.wordpress.org/advanced-administration/security/backup/database/) is required before experimenting.
+Because installing a multilingual plugin can significantly alter your site structure and database, test your setup on a staging or local environment first to confirm compatibility with your theme and plugins. Always create a [database backup](https://developer.wordpress.org/advanced-administration/security/backup/database/) before making changes on a live site.
 
 ## Related {#related}
 
-* [WordPress in Your Language](https://developer.wordpress.org/advanced-administration/before-install/in-your-language/)
-
+* [Installing WordPress in Your Language](https://developer.wordpress.org/advanced-administration/before-install/in-your-language/)
+* [Create A Network](https://developer.wordpress.org/advanced-administration/multisite/create-network/)
+* [Backing Up Your Database](https://developer.wordpress.org/advanced-administration/security/backup/database/)
