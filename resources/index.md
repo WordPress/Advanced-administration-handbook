@@ -60,7 +60,7 @@ Other than that, these are some solid resources for you to review:
 - [PHP Function Reference](https://www.php.net/manual/en/funcref.php)
 - [W3Schools PHP](https://www.w3schools.com/php/default.asp)
 - [PHP The Right Way](https://phptherightway.com/) is a high level review of modern PHP
-- [PHPDoc](https://www.phpdoc.org/docs/latest/index.html) for documenting your code
+- [PHPDoc](https://docs.phpdoc.org/) for documenting your code
 - [SitePoint's PHP resources](https://www.sitepoint.com/php/)
 
 ### Books
