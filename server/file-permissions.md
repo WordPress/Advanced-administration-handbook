@@ -305,6 +305,6 @@ You can temporarily disable selinux to determine if it is the cause of the probl
 
 ```
 $ setenforce
-usage:  setenforce \[ Enforcing | Permissive | 1 | 0 \]
+usage:  setenforce [ Enforcing | Permissive | 1 | 0 ]
 ```
 
